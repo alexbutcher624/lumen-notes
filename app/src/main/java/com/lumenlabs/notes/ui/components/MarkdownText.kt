@@ -19,7 +19,8 @@ fun MarkdownText(
     modifier: Modifier = Modifier,
     style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodyLarge,
     color: Color = MaterialTheme.colorScheme.onSurface,
-    maxLines: Int = Int.MAX_VALUE
+    maxLines: Int = Int.MAX_VALUE,
+    highlight: String = ""
 ) {
     val annotated = buildAnnotatedString {
         val lines = text.split("\n")
@@ -42,8 +43,30 @@ fun MarkdownText(
             if (index < lines.lastIndex) append("\n")
         }
     }
+    val finalText = if (highlight.isBlank()) {
+        annotated
+    } else {
+        buildAnnotatedString {
+            append(annotated)
+            val needle = highlight.lowercase()
+            var from = 0
+            while (true) {
+                val idx = annotated.text.lowercase().indexOf(needle, from)
+                if (idx < 0) break
+                addStyle(
+                    SpanStyle(
+                        background = LumenSeed.copy(alpha = 0.35f),
+                        fontWeight = FontWeight.Bold
+                    ),
+                    idx,
+                    idx + highlight.length
+                )
+                from = idx + highlight.length
+            }
+        }
+    }
     Text(
-        text = annotated,
+        text = finalText,
         modifier = modifier,
         style = style,
         color = color,

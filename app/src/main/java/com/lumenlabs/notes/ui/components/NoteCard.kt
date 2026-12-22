@@ -41,6 +41,7 @@ fun NoteCard(
     note: Note,
     checklistDone: Int = 0,
     checklistTotal: Int = 0,
+    highlight: String = "",
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -90,7 +91,8 @@ fun NoteCard(
                     text = note.body,
                     style = MaterialTheme.typography.bodyMedium,
                     color = onCard.copy(alpha = 0.78f),
-                    maxLines = 3
+                    maxLines = 3,
+                    highlight = highlight
                 )
             }
             if (checklistTotal > 0) {

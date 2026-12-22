@@ -76,6 +76,23 @@ class NoteEditorViewModel(
         repository.deleteChecklistItem(item)
     }
 
+    fun updateChecklistText(item: ChecklistItem, text: String) = viewModelScope.launch {
+        repository.updateChecklistItem(item.copy(text = text))
+    }
+
+    fun moveChecklistItem(item: ChecklistItem, delta: Int) = viewModelScope.launch {
+        val list = uiState.value.checklist.toMutableList()
+        val index = list.indexOfFirst { it.id == item.id }
+        val target = index + delta
+        if (index < 0 || target !in list.indices) return@launch
+        val first = list[index].copy(position = target)
+        val second = list[target].copy(position = index)
+        list[index] = second
+        list[target] = first
+        repository.updateChecklistItem(first)
+        repository.updateChecklistItem(second)
+    }
+
     private fun updateNote(transform: (Note) -> Note) = viewModelScope.launch {
         uiState.value.note?.let {
             repository.save(transform(it))

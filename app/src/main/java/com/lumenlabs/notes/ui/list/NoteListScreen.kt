@@ -147,6 +147,14 @@ fun NoteListScreen(
         floatingActionButtonPosition = FabPosition.End
     ) { padding ->
         Column(modifier = Modifier.padding(padding)) {
+            if (state.tab == ListTab.NOTES) {
+                Text(
+                    text = "${state.notes.size} ${if (state.notes.size == 1) "note" else "notes"}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                )
+            }
             TabRow(selectedTabIndex = state.tab.ordinal) {
                 ListTab.entries.forEach { tab ->
                     Tab(
@@ -191,12 +199,16 @@ private fun NoteListContent(
 
     if (state.notes.isEmpty()) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text(
-                text = emptyText,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(text = "🗒️", style = MaterialTheme.typography.displayMedium)
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = emptyText,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
         return
     }
@@ -209,7 +221,7 @@ private fun NoteListContent(
         if (state.tab == ListTab.NOTES && state.pinned.isNotEmpty()) {
             item { Text(stringResource(R.string.pinned), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             items(state.pinned, key = { "pinned-${it.id}" }) { note ->
-                AnimatedItem(note, state.tab, viewModel, onNoteClick, onTrash)
+                AnimatedItem(note, state.tab, viewModel, onNoteClick, onTrash, state.query)
             }
             item {
                 Spacer(Modifier.height(4.dp))
@@ -218,7 +230,7 @@ private fun NoteListContent(
         }
         val others = if (state.tab == ListTab.NOTES) state.others else state.notes
         items(others, key = { "other-${it.id}" }) { note ->
-            AnimatedItem(note, state.tab, viewModel, onNoteClick, onTrash)
+            AnimatedItem(note, state.tab, viewModel, onNoteClick, onTrash, state.query)
         }
     }
 }
@@ -229,7 +241,8 @@ private fun AnimatedItem(
     tab: ListTab,
     viewModel: NoteListViewModel,
     onNoteClick: (Long) -> Unit,
-    onTrash: (Note) -> Unit
+    onTrash: (Note) -> Unit,
+    highlight: String = ""
 ) {
     AnimatedVisibility(
         visible = true,
@@ -237,7 +250,7 @@ private fun AnimatedItem(
         exit = fadeOut() + shrinkVertically()
     ) {
         Box {
-            NoteCard(note = note, onClick = { onNoteClick(note.id) })
+            NoteCard(note = note, onClick = { onNoteClick(note.id) }, highlight = highlight)
             Row(
                 modifier = Modifier
                     .align(Alignment.TopEnd)

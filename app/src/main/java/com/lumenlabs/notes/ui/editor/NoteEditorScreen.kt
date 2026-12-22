@@ -35,6 +35,8 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FormatBold
 import androidx.compose.material.icons.filled.FormatItalic
 import androidx.compose.material.icons.filled.FormatStrikethrough
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.RestoreFromTrash
 import androidx.compose.material.icons.filled.Share
@@ -186,7 +188,7 @@ fun NoteEditorScreen(
                 Spacer(Modifier.height(16.dp))
                 Text(stringResource(R.string.checklist_hint).replace("…", ""), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(8.dp))
-                state.checklist.forEach { item ->
+                state.checklist.forEachIndexed { index, item ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { viewModel.toggleChecklistItem(item) }) {
                             Icon(
@@ -194,11 +196,28 @@ fun NoteEditorScreen(
                                 contentDescription = null
                             )
                         }
-                        Text(
-                            text = item.text,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = if (item.isChecked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
+                        OutlinedTextField(
+                            value = item.text,
+                            onValueChange = { viewModel.updateChecklistText(item, it) },
+                            textStyle = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.weight(1f),
+                            colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
+                                unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent
+                            )
                         )
+                        IconButton(
+                            onClick = { viewModel.moveChecklistItem(item, -1) },
+                            enabled = index > 0
+                        ) {
+                            Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Move up")
+                        }
+                        IconButton(
+                            onClick = { viewModel.moveChecklistItem(item, 1) },
+                            enabled = index < state.checklist.size - 1
+                        ) {
+                            Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Move down")
+                        }
                         IconButton(onClick = { viewModel.removeChecklistItem(item) }) {
                             Icon(Icons.Default.Close, contentDescription = null)
                         }
