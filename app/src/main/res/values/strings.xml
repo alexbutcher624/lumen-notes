@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lumen Notes</string>
+    <string name="search_notes">Search notes</string>
+    <string name="new_note">New note</string>
+    <string name="untitled">Untitled</string>
+    <string name="notes">Notes</string>
+    <string name="archive">Archive</string>
+    <string name="trash">Trash</string>
+    <string name="empty_notes">No notes yet.\nTap + to capture your first thought.</string>
+    <string name="empty_archive">Nothing archived.</string>
+    <string name="empty_trash">Trash is empty.</string>
+    <string name="note_title_hint">Title</string>
+    <string name="note_body_hint">Start writing…</string>
+    <string name="tags_hint">Add tags</string>
+    <string name="pin">Pin</string>
+    <string name="unpin">Unpin</string>
+    <string name="archive_note">Archive</string>
+    <string name="unarchive">Unarchive</string>
+    <string name="move_to_trash">Move to trash</string>
+    <string name="restore">Restore</string>
+    <string name="delete_forever">Delete forever</string>
+    <string name="share">Share</string>
+    <string name="sort_by">Sort by</string>
+    <string name="sort_updated">Last edited</string>
+    <string name="sort_created">Date created</string>
+    <string name="sort_title">Title</string>
+    <string name="choose_color">Note color</string>
+    <string name="checklist_hint">Add a task…</string>
+    <string name="preview">Preview</string>
+    <string name="edit">Edit</string>
+    <string name="words">%1$d words</string>
+    <string name="pinned">Pinned</string>
+    <string name="others">Others</string>
+    <string name="last_edited">Edited %1$s</string>
+</resources>

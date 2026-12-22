@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- glowing quill nib -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,22 C66,34 72,48 72,62 C72,78 64,88 54,92 C44,88 36,78 36,62 C36,48 42,34 54,22 Z" />
+    <path
+        android:fillColor="#7C6CF0"
+        android:pathData="M54,34 L54,84 M54,34 C60,44 63,52 63,62 C63,72 59,79 54,82 C49,79 45,72 45,62 C45,52 48,44 54,34 Z" />
+    <!-- light rays -->
+    <path
+        android:fillColor="#FFB454"
+        android:pathData="M54,6 L56.5,13 L51.5,13 Z" />
+    <path
+        android:fillColor="#FFB454"
+        android:pathData="M28,20 L33.5,24.5 L28.5,28 Z" />
+    <path
+        android:fillColor="#FFB454"
+        android:pathData="M80,20 L75.5,28 L69.5,24.5 Z" />
+</vector>
