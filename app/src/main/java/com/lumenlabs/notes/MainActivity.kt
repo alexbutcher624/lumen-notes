@@ -10,6 +10,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
@@ -59,6 +60,10 @@ class MainActivity : ComponentActivity() {
 
         LumenNotesTheme(darkTheme = darkTheme) {
             val navController = rememberNavController()
+            val widgetNoteId = (intent?.getLongExtra("note_id", -1L) ?: -1L).takeIf { it > 0 }
+            LaunchedEffect(widgetNoteId) {
+                if (widgetNoteId != null) navController.navigate("notes/$widgetNoteId")
+            }
 
             NavHost(
                 navController = navController,
@@ -73,7 +78,7 @@ class MainActivity : ComponentActivity() {
                         factory = object : ViewModelProvider.Factory {
                             @Suppress("UNCHECKED_CAST")
                             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                                NoteListViewModel(repository) as T
+                                NoteListViewModel(applicationContext, repository) as T
                         }
                     )
                     NoteListScreen(
@@ -105,6 +110,7 @@ class MainActivity : ComponentActivity() {
                 composable("settings") {
                     SettingsScreen(
                         settingsRepository = settingsRepository,
+                        repository = repository,
                         onBack = { navController.popBackStack() }
                     )
                 }

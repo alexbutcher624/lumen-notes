@@ -13,6 +13,8 @@ Compose and Material 3. No accounts, no cloud, no ads: your notes never leave th
   when trashing, **duplicate note**, full-text search across titles, bodies and tags
 - **Reminders** — set a date+time reminder on any note; fires a high-priority notification
   (AlarmManager + BroadcastReceiver, POST_NOTIFICATIONS handled at runtime)
+- **Home-screen widget** — shows your 3 most recent notes; tap one to open it in the editor
+- **Backup** — export all notes (incl. checklists) to JSON and import them back from Settings
 - **Sorting** — last edited, date created, title
 - **Personalization** — 7 note colors, and a Settings screen with system/light/dark theme
 - **Polish** — Material 3 design, screen transitions, staggered list animations, custom

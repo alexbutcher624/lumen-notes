@@ -7,6 +7,7 @@ import com.lumenlabs.notes.data.ChecklistItem
 import com.lumenlabs.notes.data.Note
 import com.lumenlabs.notes.data.NoteRepository
 import com.lumenlabs.notes.data.ReminderScheduler
+import com.lumenlabs.notes.ui.widget.NotesWidgetProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -76,6 +77,9 @@ class NoteEditorViewModel(
     }
 
     private fun updateNote(transform: (Note) -> Note) = viewModelScope.launch {
-        uiState.value.note?.let { repository.save(transform(it)) }
+        uiState.value.note?.let {
+            repository.save(transform(it))
+            NotesWidgetProvider.updateAll(appContext)
+        }
     }
 }

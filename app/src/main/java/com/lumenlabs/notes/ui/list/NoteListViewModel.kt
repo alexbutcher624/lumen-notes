@@ -1,9 +1,11 @@
 package com.lumenlabs.notes.ui.list
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lumenlabs.notes.data.Note
 import com.lumenlabs.notes.data.NoteRepository
+import com.lumenlabs.notes.ui.widget.NotesWidgetProvider
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,7 +29,14 @@ data class NoteListUiState(
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class NoteListViewModel(private val repository: NoteRepository) : ViewModel() {
+class NoteListViewModel(
+    private val appContext: Context,
+    private val repository: NoteRepository
+) : ViewModel() {
+
+    private fun refreshWidget() {
+        NotesWidgetProvider.updateAll(appContext)
+    }
 
     private val tab = MutableStateFlow(ListTab.NOTES)
     private val query = MutableStateFlow("")
@@ -66,29 +75,36 @@ class NoteListViewModel(private val repository: NoteRepository) : ViewModel() {
 
     fun createNote(onCreated: (Long) -> Unit) = viewModelScope.launch {
         onCreated(repository.createNote())
+        refreshWidget()
     }
 
     fun togglePin(note: Note) = viewModelScope.launch {
         repository.setPinned(note.id, !note.isPinned)
+            refreshWidget()
     }
 
     fun archive(note: Note) = viewModelScope.launch {
         repository.setArchived(note.id, !note.isArchived)
+            refreshWidget()
     }
 
     fun trash(note: Note) = viewModelScope.launch {
         repository.setTrashed(note.id, true)
+            refreshWidget()
     }
 
     fun restore(note: Note) = viewModelScope.launch {
         repository.setTrashed(note.id, false)
+            refreshWidget()
     }
 
     fun duplicate(note: Note) = viewModelScope.launch {
         repository.duplicate(note)
+            refreshWidget()
     }
 
     fun deleteForever(note: Note) = viewModelScope.launch {
         repository.deleteForever(note.id)
+            refreshWidget()
     }
 }

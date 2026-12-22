@@ -30,6 +30,9 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import com.lumenlabs.notes.R
 import com.lumenlabs.notes.data.Note
 
@@ -98,6 +101,13 @@ fun NoteCard(
                     color = onCard.copy(alpha = 0.7f)
                 )
             }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = SimpleDateFormat("MMM d, yyyy · HH:mm", Locale.getDefault())
+                    .format(Date(note.updatedAt)),
+                style = MaterialTheme.typography.labelMedium,
+                color = onCard.copy(alpha = 0.55f)
+            )
             if (note.tags.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

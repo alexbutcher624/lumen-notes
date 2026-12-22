@@ -33,6 +33,12 @@ interface NoteDao {
     @Query("SELECT * FROM notes WHERE id = :id")
     fun observeNote(id: Long): Flow<Note?>
 
+    @Query("SELECT * FROM notes WHERE isTrashed = 0 ORDER BY updatedAt DESC")
+    fun getAllSync(): List<Note>
+
+    @Query("SELECT * FROM notes WHERE isTrashed = 0 AND isArchived = 0 ORDER BY updatedAt DESC LIMIT 5")
+    fun getRecentSync(): List<Note>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(note: Note): Long
 
