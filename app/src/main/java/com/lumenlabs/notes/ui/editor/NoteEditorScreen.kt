@@ -1,6 +1,9 @@
 package com.lumenlabs.notes.ui.editor
 
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +25,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.AlarmOff
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
@@ -60,6 +65,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import com.lumenlabs.notes.R
 import com.lumenlabs.notes.data.NoteColors
 import com.lumenlabs.notes.ui.components.MarkdownText
@@ -209,6 +218,8 @@ fun NoteEditorScreen(
             }
 
             Spacer(Modifier.height(16.dp))
+            ReminderRow(note = note, viewModel = viewModel)
+            Spacer(Modifier.height(16.dp))
             Text("Tags", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -270,6 +281,62 @@ fun NoteEditorScreen(
                 TextButton(onClick = { showColorDialog = false }) { Text("OK") }
             }
         )
+    }
+}
+
+@Composable
+private fun ReminderRow(note: com.lumenlabs.notes.data.Note, viewModel: NoteEditorViewModel) {
+    val context = LocalContext.current
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (note.reminderAt != null) {
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
+            ) {
+                Text(
+                    text = "⏰ " + SimpleDateFormat("MMM d, HH:mm", Locale.getDefault())
+                        .format(Date(note.reminderAt!!)),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            }
+            IconButton(onClick = { viewModel.setReminder(null) }) {
+                Icon(Icons.Default.AlarmOff, contentDescription = "Remove reminder")
+            }
+        } else {
+            IconButton(onClick = {
+                val calendar = Calendar.getInstance()
+                DatePickerDialog(
+                    context,
+                    { _, year, month, day ->
+                        calendar.set(year, month, day)
+                        TimePickerDialog(
+                            context,
+                            { _, hour, minute ->
+                                calendar.set(Calendar.HOUR_OF_DAY, hour)
+                                calendar.set(Calendar.MINUTE, minute)
+                                if (calendar.timeInMillis <= System.currentTimeMillis()) {
+                                    Toast.makeText(context, "Pick a time in the future", Toast.LENGTH_SHORT).show()
+                                } else {
+                                    viewModel.setReminder(calendar.timeInMillis)
+                                }
+                            },
+                            calendar.get(Calendar.HOUR_OF_DAY),
+                            calendar.get(Calendar.MINUTE),
+                            true
+                        ).show()
+                    },
+                    calendar.get(Calendar.YEAR),
+                    calendar.get(Calendar.MONTH),
+                    calendar.get(Calendar.DAY_OF_MONTH)
+                ).show()
+            }) {
+                Icon(Icons.Default.Alarm, contentDescription = "Set reminder")
+            }
+            Text("Set reminder", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

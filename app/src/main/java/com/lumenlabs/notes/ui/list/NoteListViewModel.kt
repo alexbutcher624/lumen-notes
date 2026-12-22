@@ -84,6 +84,10 @@ class NoteListViewModel(private val repository: NoteRepository) : ViewModel() {
         repository.setTrashed(note.id, false)
     }
 
+    fun duplicate(note: Note) = viewModelScope.launch {
+        repository.duplicate(note)
+    }
+
     fun deleteForever(note: Note) = viewModelScope.launch {
         repository.deleteForever(note.id)
     }

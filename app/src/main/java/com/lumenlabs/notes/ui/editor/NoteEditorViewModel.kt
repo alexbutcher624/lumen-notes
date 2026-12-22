@@ -1,10 +1,12 @@
 package com.lumenlabs.notes.ui.editor
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.lumenlabs.notes.data.ChecklistItem
 import com.lumenlabs.notes.data.Note
 import com.lumenlabs.notes.data.NoteRepository
+import com.lumenlabs.notes.data.ReminderScheduler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -21,6 +23,7 @@ data class EditorUiState(
 }
 
 class NoteEditorViewModel(
+    private val appContext: Context,
     private val repository: NoteRepository,
     private val noteId: Long
 ) : ViewModel() {
@@ -47,6 +50,17 @@ class NoteEditorViewModel(
     fun deleteForever() = viewModelScope.launch { repository.deleteForever(noteId) }
 
     fun togglePreview() { preview.value = !preview.value }
+
+    fun setReminder(triggerAt: Long?) = viewModelScope.launch {
+        uiState.value.note?.let { note ->
+            repository.save(note.copy(reminderAt = triggerAt))
+            if (triggerAt == null) {
+                ReminderScheduler.cancel(appContext, note.id)
+            } else {
+                ReminderScheduler.schedule(appContext, note.id, note.title, triggerAt)
+            }
+        }
+    }
 
     fun addChecklistItem(text: String) = viewModelScope.launch {
         val size = uiState.value.checklist.size

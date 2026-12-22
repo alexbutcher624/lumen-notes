@@ -6,17 +6,25 @@ Compose and Material 3. No accounts, no cloud, no ads: your notes never leave th
 ## Feature set
 
 - **Rich note cards** — pinned section, color-coded cards, tag chips, checklist progress
-- **Markdown-lite editor** — bold, italic, strikethrough, headings, lists, with a live
-  rendered preview toggle
-- **Checklists** — add, check off and remove tasks per note
-- **Organization** — pin, archive, trash with restore / delete-forever, full-text search
-  across titles, bodies and tags
+- **Markdown-lite editor** — bold, italic, strikethrough, code, headings, lists, with a
+  live rendered preview toggle (parser unit-tested)
+- **Checklists** — add, check off and remove tasks per note; duplicated with the note
+- **Organization** — pin, archive, trash with restore / delete-forever, **undo snackbar**
+  when trashing, **duplicate note**, full-text search across titles, bodies and tags
+- **Reminders** — set a date+time reminder on any note; fires a high-priority notification
+  (AlarmManager + BroadcastReceiver, POST_NOTIFICATIONS handled at runtime)
 - **Sorting** — last edited, date created, title
-- **Personalization** — 7 note colors, light/dark theme following the system
+- **Personalization** — 7 note colors, and a Settings screen with system/light/dark theme
 - **Polish** — Material 3 design, screen transitions, staggered list animations, custom
   adaptive launcher icon (glowing quill)
 - **Share** — send any note as plain text to other apps
-- **Privacy** — Room database stored locally only
+- **Privacy** — Room database stored locally only; no accounts, no network calls
+
+## Tests
+
+```bash
+./gradlew testDebugUnitTest   # MarkdownParser + Room TypeConverter tests
+```
 
 ## Architecture
 

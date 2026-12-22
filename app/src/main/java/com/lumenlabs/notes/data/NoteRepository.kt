@@ -16,6 +16,24 @@ class NoteRepository(private val dao: NoteDao) {
         return dao.insert(Note(createdAt = now, updatedAt = now))
     }
 
+    suspend fun duplicate(note: Note): Long {
+        val now = System.currentTimeMillis()
+        val copy = note.copy(
+            id = 0,
+            isPinned = false,
+            isArchived = false,
+            isTrashed = false,
+            reminderAt = null,
+            createdAt = now,
+            updatedAt = now
+        )
+        val newId = dao.insert(copy)
+        dao.getChecklist(note.id).forEach { item ->
+            dao.insertChecklistItem(item.copy(id = 0, noteId = newId))
+        }
+        return newId
+    }
+
     suspend fun save(note: Note) {
         val stamped = note.copy(updatedAt = System.currentTimeMillis())
         if (stamped.id == 0L) dao.insert(stamped) else dao.update(stamped)

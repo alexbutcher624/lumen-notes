@@ -57,6 +57,9 @@ interface NoteDao {
     @Query("SELECT * FROM checklist_items WHERE noteId = :noteId ORDER BY position ASC, id ASC")
     fun observeChecklist(noteId: Long): Flow<List<ChecklistItem>>
 
+    @Query("SELECT * FROM checklist_items WHERE noteId = :noteId ORDER BY position ASC, id ASC")
+    suspend fun getChecklist(noteId: Long): List<ChecklistItem>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChecklistItem(item: ChecklistItem): Long
 
